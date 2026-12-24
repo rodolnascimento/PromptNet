@@ -1,0 +1,12 @@
+---
+- name: Teste 1 - show ip interface brief
+  hosts: routers
+  gather_facts: no
+  tasks:
+    - name: Coletar interfaces
+      cisco.ios.ios_command:
+        commands: show ip interface brief
+      register: out
+    - name: Exibir
+      ansible.builtin.debug:
+        var: out.stdout_lines

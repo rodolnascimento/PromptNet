@@ -1,0 +1,51 @@
+# netconfig-lab: reprodução do NetConfig.Ai
+
+Pipeline: linguagem natural → playbook Ansible (LLM via API) → validação → dry-run → deploy.
+Reprodução do artigo *NetConfig.Ai: An AI model for Automated Network Configuration* (ICICS 2025),
+com a API oficial no lugar do Puppeteer e validação mais forte.
+
+## Estrutura
+```
+ansible.cfg                  configuração do Ansible
+inventory/hosts.ini          roteadores (edite os IPs)
+inventory/group_vars/        conexão network_cli; usuário/senha via NET_USER / NET_PASS
+playbooks/                   show_ip_int_brief, save_baseline, reset_lab, backup
+prompts/prompts.csv          prompts dos experimentos (P1 a P6)
+netconfig.py                 pipeline principal (CLI)
+scripts/run_experiments.py   roda os experimentos e grava results/results.csv
+scripts/capture_ssh.sh       mede tráfego SSH com tcpdump
+scripts/analyze.py           resumo e gráficos
+docs/roteiro_metricas.md     roteiro completo de coleta
+```
+
+## Início rápido
+```bash
+python3 -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+ansible-galaxy collection install cisco.ios ansible.netcommon ansible.posix
+
+export ANTHROPIC_API_KEY=...  NET_USER=admin  NET_PASS=...
+ansible routers -m cisco.ios.ios_command -a "commands='show ip int brief'"   # testa o lab
+ansible-playbook playbooks/save_baseline.yml                                  # salva baseline
+
+python netconfig.py "Configure OSPF processo 1 na Area 0 para 192.168.60.0/24" --limit R1
+python netconfig.py "..." --limit R1 --apply
+```
+
+## Etapas de validação
+1. YAML válido  2. estrutura de playbook  3. erros de digitação conhecidos e comandos proibidos
+4. `ansible-playbook --syntax-check`  5. `ansible-lint` (aviso)  6. `--check --diff` (dry-run)
+7. Confirmação humana antes do deploy (a menos que use `--yes`).
+
+Limite: nenhuma etapa conhece a sintaxe do IOS. Um comando inválido só aparece no deploy,
+por isso use o baseline e `reset_lab.yml` como rollback.
+
+## Outro fabricante
+Troque `ansible_network_os` e a coleção (ex.: `arista.eos.eos`) em `group_vars`, os módulos citados
+no `SYSTEM_PROMPT` de `netconfig.py` e os comandos de `save_baseline.yml` / `reset_lab.yml`.
+
+## Não testado
+Escrevi e conferi a sintaxe dos scripts, mas não os executei contra roteadores reais nem contra a API.
+Os comandos de baseline (`copy` / `configure replace`) e o filesystem (`flash:` vs `bootflash:`) podem
+precisar de ajuste na sua imagem.
+# PromptNet

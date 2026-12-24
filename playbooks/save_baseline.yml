@@ -1,0 +1,15 @@
+---
+# Salva a configuração limpa do laboratório (rodar UMA vez, com a rede no estado inicial).
+# Em CSR1000v/IOSv o filesystem costuma ser flash: ou bootflash:. Ajuste em baseline_fs.
+- name: Salvar baseline
+  hosts: routers
+  gather_facts: no
+  vars:
+    baseline_fs: "flash:"
+  tasks:
+    - name: copy running-config para baseline.cfg
+      cisco.ios.ios_command:
+        commands:
+          - command: "copy running-config {{ baseline_fs }}baseline.cfg"
+            prompt: 'Destination filename'
+            answer: "\r"

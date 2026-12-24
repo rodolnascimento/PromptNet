@@ -1,0 +1,10 @@
+---
+- name: Backup da running-config
+  hosts: routers
+  gather_facts: no
+  tasks:
+    - name: Backup
+      cisco.ios.ios_config:
+        backup: yes
+        backup_options:
+          dir_path: "{{ playbook_dir }}/../logs/backups"

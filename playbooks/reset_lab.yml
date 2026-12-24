@@ -1,0 +1,11 @@
+---
+# Volta cada roteador ao baseline (usado entre repetições dos experimentos e como rollback).
+- name: Restaurar baseline
+  hosts: routers
+  gather_facts: no
+  vars:
+    baseline_fs: "flash:"
+  tasks:
+    - name: configure replace
+      cisco.ios.ios_command:
+        commands: "configure replace {{ baseline_fs }}baseline.cfg force"

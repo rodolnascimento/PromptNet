@@ -1,0 +1,7 @@
+id,categoria,prompt
+P1,ip_basico,"Configure o IP 192.168.60.1/24 na interface GigabitEthernet2 e deixe-a ativa (no shutdown)."
+P2,ip_basico,"Configure a interface Loopback0 com o IP 10.255.0.1/32."
+P3,dhcp,"Crie um pool DHCP chamado DHCP_POOL para a rede 192.168.60.0/24 com default-router 192.168.60.1 e exclua os endereços 192.168.60.1 a 192.168.60.5."
+P4,ospf,"Configure OSPF processo 1 na Area 0 anunciando a rede 192.168.60.0/24 e defina custo 100 na interface GigabitEthernet2."
+P5,rota_estatica,"Adicione uma rota estática para 10.10.10.0/24 via 192.168.60.254."
+P6,composto,"Configure DHCP para a rede 192.168.60.0/24 (default-router 192.168.60.1, excluindo .1 a .5), OSPF processo 1 Area 0 para essa rede com custo 100 na GigabitEthernet2, e uma rota estática 10.10.10.0/24 via 192.168.60.254."

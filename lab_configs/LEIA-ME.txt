@@ -1,0 +1,5 @@
+1. Abra o console de cada roteador e espere o boot terminar (o CSR1000v demora alguns minutos).
+2. Edite R1.txt, R2.txt e R3.txt trocando SENHA_LAB pela senha de laboratório.
+3. Cole o conteúdo no console. O "crypto key generate rsa" pode pedir confirmação ou demorar alguns segundos.
+4. Teste: ping e ssh admin@192.168.74.129 / .130 / .131 a partir do nó de controle.
+5. Só depois: ansible-playbook playbooks/save_baseline.yml

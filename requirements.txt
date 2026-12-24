@@ -1,0 +1,7 @@
+ansible>=9.0
+ansible-lint>=24.0
+paramiko
+pyyaml
+anthropic>=0.40
+pandas
+matplotlib
