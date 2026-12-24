@@ -48,5 +48,4 @@ Escrevi e conferi a sintaxe dos scripts, mas não os executei contra roteadores 
 Os comandos de baseline (`copy` / `configure replace`) e o filesystem (`flash:` vs `bootflash:`) podem
 precisar de ajuste na sua imagem.
 
-#API
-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
+
