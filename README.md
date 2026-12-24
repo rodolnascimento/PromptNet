@@ -1,4 +1,4 @@
-# netconfig-lab: reprodução do NetConfig.Ai
+# netconfig-lab: reprodução do PromptNet
 
 Pipeline: linguagem natural → playbook Ansible (LLM via API) → validação → dry-run → deploy.
 Reprodução do artigo *NetConfig.Ai: An AI model for Automated Network Configuration* (ICICS 2025),
@@ -48,4 +48,4 @@ no `SYSTEM_PROMPT` de `netconfig.py` e os comandos de `save_baseline.yml` / `res
 Escrevi e conferi a sintaxe dos scripts, mas não os executei contra roteadores reais nem contra a API.
 Os comandos de baseline (`copy` / `configure replace`) e o filesystem (`flash:` vs `bootflash:`) podem
 precisar de ajuste na sua imagem.
-# PromptNet
+
