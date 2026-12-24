@@ -1,8 +1,7 @@
 # Config-lab: reprodução do PromptNet
 
 Pipeline: linguagem natural → playbook Ansible (LLM via API) → validação → dry-run → deploy.
-Reprodução do artigo *NetConfig.Ai: An AI model for Automated Network Configuration* (ICICS 2025),
-com a API oficial no lugar do Puppeteer e validação mais forte.
+com a API do Claude.
 
 ## Estrutura
 ```
