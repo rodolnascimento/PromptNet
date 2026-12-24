@@ -1,4 +1,4 @@
-# netconfig-lab: reprodução do PromptNet
+# Config-lab: reprodução do PromptNet
 
 Pipeline: linguagem natural → playbook Ansible (LLM via API) → validação → dry-run → deploy.
 Reprodução do artigo *NetConfig.Ai: An AI model for Automated Network Configuration* (ICICS 2025),
