@@ -53,3 +53,5 @@ ssh -oKexAlgorithms=+diffie-hellman-group-exchange-sha1 \
     -oPubkeyAcceptedAlgorithms=+ssh-rsa \
     admin@192.168.74.129
 
+ssh -oKexAlgorithms=+diffie-hellman-group-exchange-sha1 -oHostKeyAlgorithms=+ssh-rsa -oPubkeyAcceptedAlgorithms=+ssh-rsa admin@192.168.74.129
+
