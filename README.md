@@ -74,3 +74,8 @@ sed -i '0,/^import argparse/s//from __future__ import annotations\nimport argpar
 sed -i 's/^from future import annotations/from \x5f\x5ffuture\x5f\x5f import annotations/' netconfig.py
 grep -n future netconfig.py
 python netconfig.py --help
+
+
+sed -i 's/raw = resp.content\[0\].text/raw = "".join(b.text for b in resp.content if b.type == "text")/' netconfig.py
+sed -i 's/"max_tokens": 2000/"max_tokens": 4096/' netconfig.py
+grep -n 'raw =\|max_tokens' netconfig.py
