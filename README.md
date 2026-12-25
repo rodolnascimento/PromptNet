@@ -64,4 +64,5 @@ chmod 600 ~/.ssh/config
 
 ssh -o KexAlgorithms=+diffie-hellman-group1-sha1 -o HostKeyAlgorithms=+ssh-rsa admin@192.168.75.129
 
+printf "Host 192.168.75.*\n    KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group1-sha1\n    HostKeyAlgorithms +ssh-rsa\n    PubkeyAcceptedKeyTypes +ssh-rsa\n" > ~/.ssh/config && chmod 600 ~/.ssh/config
 
