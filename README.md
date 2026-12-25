@@ -69,4 +69,6 @@ printf "Host 192.168.75.*\n    KexAlgorithms +diffie-hellman-group14-sha1,diffie
 python netconfig.py "Crie um pool DHCP chamado DHCP_POOL para a rede 192.168.75.0/24 com default-router 192.168.75.129 e exclua os endereços 192.168.175.1 a 192.168.175.32." --limit R1
 
 sed -i '0,/^import argparse/s//from __future__ import annotations\nimport argparse/' netconfig.py
-python netconfig.py --help
+
+
+
