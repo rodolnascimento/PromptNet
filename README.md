@@ -48,5 +48,8 @@ Escrevi e conferi a sintaxe dos scripts, mas não os executei contra roteadores 
 Os comandos de baseline (`copy` / `configure replace`) e o filesystem (`flash:` vs `bootflash:`) podem
 precisar de ajuste na sua imagem.
 
-ssh -o KexAlgorithms=+diffie-hellman-group14-sha1 -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa seu_usuario@IP_DO_CSR
+ssh -oKexAlgorithms=+diffie-hellman-group-exchange-sha1 \
+    -oHostKeyAlgorithms=+ssh-rsa \
+    -oPubkeyAcceptedAlgorithms=+ssh-rsa \
+    admin@192.168.74.129
 
