@@ -43,7 +43,7 @@ por isso use o baseline e `reset_lab.yml` como rollback.
 Troque `ansible_network_os` e a coleção (ex.: `arista.eos.eos`) em `group_vars`, os módulos citados
 no `SYSTEM_PROMPT` de `netconfig.py` e os comandos de `save_baseline.yml` / `reset_lab.yml`.
 
-## Não testado
+## Comandos Extras para tirar erros
 Escrevi e conferi a sintaxe dos scripts, mas não os executei contra roteadores reais nem contra a API.
 Os comandos de baseline (`copy` / `configure replace`) e o filesystem (`flash:` vs `bootflash:`) podem
 precisar de ajuste na sua imagem.
@@ -71,4 +71,6 @@ python netconfig.py "Crie um pool DHCP chamado DHCP_POOL para a rede 192.168.75.
 sed -i '0,/^import argparse/s//from __future__ import annotations\nimport argparse/' netconfig.py
 
 
-
+sed -i 's/^from future import annotations/from \x5f\x5ffuture\x5f\x5f import annotations/' netconfig.py
+grep -n future netconfig.py
+python netconfig.py --help
