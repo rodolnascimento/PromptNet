@@ -48,14 +48,19 @@ Escrevi e conferi a sintaxe dos scripts, mas não os executei contra roteadores 
 Os comandos de baseline (`copy` / `configure replace`) e o filesystem (`flash:` vs `bootflash:`) podem
 precisar de ajuste na sua imagem.
 
-ssh -oKexAlgorithms=+diffie-hellman-group-exchange-sha1 \
-    -oHostKeyAlgorithms=+ssh-rsa \
-    -oPubkeyAcceptedAlgorithms=+ssh-rsa \
-    admin@192.168.74.129
+mkdir -p ~/.ssh
+chmod 700 ~/.ssh
 
-ssh -o KexAlgorithms=+diffie-hellman-group-exchange-sha1 -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedKeyTypes=+ssh-rsa admin@192.168.74.129
+cat << 'EOF' >> ~/.ssh/config
+Host 192.168.75.*
+    KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group1-sha1
+    HostKeyAlgorithms +ssh-rsa
+    PubkeyAcceptedKeyTypes +ssh-rsa
+EOF
 
-ssh -o KexAlgorithms=+diffie-hellman-group14-sha1 -o HostKeyAlgorithms=+ssh-rsa admin@192.168.174.129
+chmod 600 ~/.ssh/config
+
+
 
 ssh -o KexAlgorithms=+diffie-hellman-group1-sha1 -o HostKeyAlgorithms=+ssh-rsa admin@192.168.75.129
 
