@@ -85,3 +85,5 @@ sed -i 's/"max_tokens": 2000/"max_tokens": 4096/' netconfig.py
 grep -n -e 'raw =' -e max_tokens netconfig.py
 
 cat generated/run_1798243442.yml
+ansible-playbook generated/run_1798243442.yml --check --diff --limit R1
+ansible-playbook generated/run_1798243442.yml --diff --limit R1
