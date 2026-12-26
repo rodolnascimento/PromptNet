@@ -84,3 +84,4 @@ sed -i 's/raw = resp.content.0..text/raw = "".join(b.text for b in resp.content 
 sed -i 's/"max_tokens": 2000/"max_tokens": 4096/' netconfig.py
 grep -n -e 'raw =' -e max_tokens netconfig.py
 
+cat generated/run_1798243442.yml
