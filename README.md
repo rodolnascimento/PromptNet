@@ -79,3 +79,8 @@ python netconfig.py --help
 sed -i 's/raw = resp.content\[0\].text/raw = "".join(b.text for b in resp.content if b.type == "text")/' netconfig.py
 sed -i 's/"max_tokens": 2000/"max_tokens": 4096/' netconfig.py
 grep -n 'raw =\|max_tokens' netconfig.py
+
+sed -i 's/raw = resp.content.0..text/raw = "".join(b.text for b in resp.content if b.type == "text")/' netconfig.py
+sed -i 's/"max_tokens": 2000/"max_tokens": 4096/' netconfig.py
+grep -n -e 'raw =' -e max_tokens netconfig.py
+
