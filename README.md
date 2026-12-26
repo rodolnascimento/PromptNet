@@ -49,14 +49,8 @@ Os comandos de baseline (`copy` / `configure replace`) e o filesystem (`flash:` 
 precisar de ajuste na sua imagem.
 
 mkdir -p ~/.ssh
-chmod 700 ~/.ssh
 
-cat << 'EOF' >> ~/.ssh/config
-Host 192.168.75.*
-    KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group1-sha1
-    HostKeyAlgorithms +ssh-rsa
-    PubkeyAcceptedKeyTypes +ssh-rsa
-EOF
+chmod 700 ~/.ssh
 
 chmod 600 ~/.ssh/config
 
